@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://xts2wrxgheyc"]
+
+[ext_resource type="PackedScene" uid="uid://0tf8octmhqos" path="res://resources/models/models/fondo/house02.fbx" id="5_88fd3"]
+[ext_resource type="PackedScene" uid="uid://dr2k3l0el7ptw" path="res://resources/models/models/fondo/house07.fbx" id="9_4bcwb"]
+[ext_resource type="PackedScene" uid="uid://c30li3dhgf0vq" path="res://resources/models/arboles/Models/tree03.fbx" id="14_4bcwb"]
+[ext_resource type="Texture2D" uid="uid://cgas8lqy0cvni" path="res://resources/fondo_prerenderi.png" id="14_vqleb"]
+
+[node name="entorno" type="Node3D" unique_id=285033677]
+
+[node name="house02" parent="." unique_id=240233470 instance=ExtResource("5_88fd3")]
+transform = Transform3D(0.10997207, 0, -1.0182807, 0, 11.409217, 0, 11.746535, 0, 0.00953323, 38.731304, -3.8571491, -71.97603)
+
+[node name="house07" parent="." unique_id=592450236 instance=ExtResource("9_4bcwb")]
+transform = Transform3D(0.49682456, 0, 0.98880625, 0, 4.437209, 0, -3.292526, 0, 0.14920549, -26.882864, -4.366166, -37.371147)
+
+[node name="tree03" parent="." unique_id=719124627 instance=ExtResource("14_4bcwb")]
+transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, 23.506903, 0.049585342, -17.596338)
+
+[node name="tree04" parent="." unique_id=249610868 instance=ExtResource("14_4bcwb")]
+transform = Transform3D(0.235, 0, 0, 0, 0.235, 0, 0, 0, 0.235, -17.532038, 0.06368637, -15.833931)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1034612077]
+transform = Transform3D(1.919925, 0, 0, 0, 2.4597945, 0, 0, 0, 1, 2.5827293, 9.839798, -24.503174)
+texture = ExtResource("14_vqleb")

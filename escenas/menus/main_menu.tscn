@@ -1,0 +1,603 @@
+[gd_scene format=3 uid="uid://bthopfphpy2eb"]
+
+[ext_resource type="Script" uid="uid://rv6b1ek5o3dr" path="res://escenas/menus/main_menu.gd" id="1_b17gj"]
+[ext_resource type="Script" uid="uid://rqcdbtobfebg" path="res://escenas/menus/audio.gd" id="2_0rxtk"]
+[ext_resource type="Script" uid="uid://ck4e57n5wf32d" path="res://escenas/menus/idioma_list.gd" id="2_bkell"]
+[ext_resource type="PackedScene" uid="uid://xts2wrxgheyc" path="res://escenas/prototipos/entorno.tscn" id="2_vnyqk"]
+[ext_resource type="PackedScene" uid="uid://dagpuekfq4qis" path="res://resources/models/pelota.fbx" id="3_8xb1l"]
+[ext_resource type="Script" uid="uid://unb2dg1ocqu5" path="res://escenas/menus/full_screen.gd" id="3_cv8lr"]
+[ext_resource type="PackedScene" uid="uid://drgx03wbsd318" path="res://resources/models/cesped.fbx" id="3_j684p"]
+[ext_resource type="PackedScene" uid="uid://dkxyifhp57q0t" path="res://escenas/prototipos/porteria.tscn" id="4_8xb1l"]
+[ext_resource type="Script" uid="uid://bgiawwd6ytea4" path="res://escenas/menus/multi_panel.gd" id="5_fn6ba"]
+[ext_resource type="FontFile" uid="uid://btap15lyrdie8" path="res://resources/fonts/FirstTimeWriting!.ttf" id="7_8xb1l"]
+[ext_resource type="AudioStream" uid="uid://d13a5v6k6r40e" path="res://resources/sonidos/DavidKBD - 09 - Golden Coast Rockers - Skank the Summer.ogg" id="8_ebke7"]
+
+[sub_resource type="SystemFont" id="SystemFont_e8uyd"]
+font_names = PackedStringArray("Hack")
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_e8uyd"]
+color = Color(1, 1, 1, 1)
+thickness = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14c0h"]
+bg_color = Color(0.08528378, 0.0852402, 0.07433799, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fn6ba"]
+bg_color = Color(1, 1, 1, 0.8039216)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bkell"]
+bg_color = Color(0, 0, 0, 0.74509805)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cv8lr"]
+emission_shape_scale = Vector3(10, 0.5, 10)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 5.0
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+color = Color(0.9526741, 0.9851528, 0.9767657, 0.39607844)
+
+[sub_resource type="Curve" id="Curve_vf6nj"]
+_limits = [0.0, 0.1, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.45537066, 0.09268293), 0.04800639, 0.04800639, 0, 0, Vector2(1, 0.001067616), -0.17107718, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1sq5m"]
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+use_particle_trails = true
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_bkell"]
+material = SubResource("StandardMaterial3D_1sq5m")
+curve = SubResource("Curve_vf6nj")
+
+[sub_resource type="Animation" id="Animation_fn6ba"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../SubViewportContainer/SubViewport/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(5.650936, 7.111063, 0.5315342)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../SubViewportContainer/SubViewport/Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.44327745, 0.43018666, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_f0omo"]
+resource_name = "camara_menu"
+length = 20.033333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../SubViewportContainer/SubViewport/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10, 20.02),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(5.650936, 7.111063, 0.5315342), Vector3(-1.7939504, 2.2943528, -7.64744), Vector3(-6.0666413, 9.146368, 0.54535437)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../SubViewportContainer/SubViewport/Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 10, 20.02),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.44327745, 0.43018666, 0), Vector3(-0.024397267, 0.3996221, 0), Vector3(-0.52617943, -0.6126612, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_akvqu"]
+_data = {
+&"RESET": SubResource("Animation_fn6ba"),
+&"camara_menu": SubResource("Animation_f0omo")
+}
+
+[node name="Main menu" type="Control" unique_id=1924881970]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b17gj")
+
+[node name="Escena Menu" type="Node3D" parent="." unique_id=2033544305]
+
+[node name="MarginContainer" type="MarginContainer" parent="Escena Menu" unique_id=465869518]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="titulo" type="Label" parent="Escena Menu/MarginContainer" unique_id=1906713475]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8117647)
+theme_override_colors/font_outline_color = Color(0.9691369, 0.9691369, 0.9691368, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("7_8xb1l")
+theme_override_font_sizes/font_size = 100
+text = "pachanga"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Escena Menu/MarginContainer" unique_id=842136423]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Separator" type="Control" parent="Escena Menu/MarginContainer/VBoxContainer" unique_id=929502649]
+custom_minimum_size = Vector2(0, 55.585)
+layout_mode = 2
+
+[node name="btn_start" type="Button" parent="Escena Menu/MarginContainer/VBoxContainer" unique_id=664928516]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = SubResource("SystemFont_e8uyd")
+text = "START"
+metadata/_edit_use_anchors_ = true
+
+[node name="btn_multi" type="Button" parent="Escena Menu/MarginContainer/VBoxContainer" unique_id=887456011]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = SubResource("SystemFont_e8uyd")
+text = "MULTIPLAYER"
+metadata/_edit_use_anchors_ = true
+
+[node name="btn_options" type="Button" parent="Escena Menu/MarginContainer/VBoxContainer" unique_id=2053937088]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = SubResource("SystemFont_e8uyd")
+text = "OPTIONS
+"
+
+[node name="btn_salir" type="Button" parent="Escena Menu/MarginContainer/VBoxContainer" unique_id=2028324093]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = SubResource("SystemFont_e8uyd")
+text = "CREDITS
+"
+
+[node name="menu_options" type="Panel" parent="Escena Menu/MarginContainer" unique_id=1589624845]
+visible = false
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="Escena Menu/MarginContainer/menu_options" unique_id=747058974]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Escena Menu/MarginContainer/menu_options/MarginContainer" unique_id=2041693557]
+layout_mode = 2
+alignment = 1
+
+[node name="label_opciones" type="Label" parent="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer" unique_id=346824891]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.83137256)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 4
+theme_override_font_sizes/font_size = 34
+text = "OPTIONS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer" unique_id=1002406505]
+layout_mode = 2
+
+[node name="idioma" type="Label" parent="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1807672538]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.83137256)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "IDIOMA: "
+
+[node name="idioma_list" type="OptionButton" parent="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer/HBoxContainer" unique_id=913932618]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+selected = 1
+item_count = 2
+popup/item_0/text = "ESPAÑOL"
+popup/item_0/id = 0
+popup/item_1/text = "ENGLISH"
+popup/item_1/id = 1
+script = ExtResource("2_bkell")
+
+[node name="musica_label" type="Label" parent="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer" unique_id=1809178900]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.83137256)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "MUSICA"
+
+[node name="Audio" type="HSlider" parent="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer" unique_id=955931833]
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxLine_e8uyd")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_14c0h")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_14c0h")
+max_value = 1.0
+step = 0.01
+value = 0.25
+script = ExtResource("2_0rxtk")
+audio_bus_name = "Music"
+
+[node name="sfx_label" type="Label" parent="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer" unique_id=649585505]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.83137256)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "EFECTOS"
+
+[node name="Audio2" type="HSlider" parent="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer" unique_id=640037509]
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxLine_e8uyd")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_14c0h")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_14c0h")
+max_value = 1.0
+step = 0.01
+value = 0.5
+script = ExtResource("2_0rxtk")
+audio_bus_name = "Sfx"
+
+[node name="FullScreen" type="CheckButton" parent="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer" unique_id=1741702044]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 6
+text = "Fullscreen"
+icon_alignment = 2
+script = ExtResource("3_cv8lr")
+
+[node name="btn_cerrar_opciones" type="Button" parent="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer" unique_id=1375257418]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "VOLVER"
+
+[node name="multi_panel" type="Panel" parent="Escena Menu/MarginContainer" unique_id=2054554205]
+visible = false
+custom_minimum_size = Vector2(300, 250)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_fn6ba")
+script = ExtResource("5_fn6ba")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Escena Menu/MarginContainer/multi_panel" unique_id=278297041]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="multiplayer_label" type="Label" parent="Escena Menu/MarginContainer/multi_panel/VBoxContainer" unique_id=2147477641]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.83137256)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 4
+theme_override_font_sizes/font_size = 34
+text = "MULTIPLAYER"
+horizontal_alignment = 1
+
+[node name="CreateGame" type="VBoxContainer" parent="Escena Menu/MarginContainer/multi_panel/VBoxContainer" unique_id=1559070141]
+layout_mode = 2
+alignment = 1
+
+[node name="CodigoSala" type="Label" parent="Escena Menu/MarginContainer/multi_panel/VBoxContainer/CreateGame" unique_id=780237315]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerLabel" type="Label" parent="Escena Menu/MarginContainer/multi_panel/VBoxContainer/CreateGame" unique_id=1193725379]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="StartBtn" type="Button" parent="Escena Menu/MarginContainer/multi_panel/VBoxContainer/CreateGame" unique_id=1043127741]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "START"
+
+[node name="StatusLabel" type="Label" parent="Escena Menu/MarginContainer/multi_panel/VBoxContainer/CreateGame" unique_id=1007589070]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Join game" type="VBoxContainer" parent="Escena Menu/MarginContainer/multi_panel/VBoxContainer" unique_id=1830957639]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="StatusLabel_join" type="Label" parent="Escena Menu/MarginContainer/multi_panel/VBoxContainer/Join game" unique_id=1396593476]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="codeInput" type="LineEdit" parent="Escena Menu/MarginContainer/multi_panel/VBoxContainer/Join game" unique_id=248291068]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 22
+placeholder_text = "0000"
+alignment = 1
+
+[node name="PlayerLabel" type="Label" parent="Escena Menu/MarginContainer/multi_panel/VBoxContainer/Join game" unique_id=728981002]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="JoinBtn" type="Button" parent="Escena Menu/MarginContainer/multi_panel/VBoxContainer/Join game" unique_id=1655931811]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "JOIN GAME"
+
+[node name="container basico" type="HBoxContainer" parent="Escena Menu/MarginContainer/multi_panel/VBoxContainer" unique_id=1369830309]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+alignment = 1
+
+[node name="CreateBtn" type="Button" parent="Escena Menu/MarginContainer/multi_panel/VBoxContainer/container basico" unique_id=455595903]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "CREATE ROOM"
+
+[node name="JoinMenuBtn" type="Button" parent="Escena Menu/MarginContainer/multi_panel/VBoxContainer/container basico" unique_id=1307708268]
+layout_mode = 2
+text = "JOIN"
+
+[node name="atras_btn" type="Button" parent="Escena Menu/MarginContainer/multi_panel/VBoxContainer" unique_id=1028862134]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "EXIT"
+
+[node name="menu_credits" type="Panel" parent="Escena Menu/MarginContainer" unique_id=1930455220]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bkell")
+
+[node name="MarginContainer" type="MarginContainer" parent="Escena Menu/MarginContainer/menu_credits" unique_id=1779861517]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Escena Menu/MarginContainer/menu_credits/MarginContainer" unique_id=715452420]
+layout_mode = 2
+alignment = 1
+
+[node name="label_credits" type="Label" parent="Escena Menu/MarginContainer/menu_credits/MarginContainer/VBoxContainer" unique_id=1697515922]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.83137256)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 4
+theme_override_font_sizes/font_size = 34
+text = "CREDITS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Escena Menu/MarginContainer/menu_credits/MarginContainer/VBoxContainer" unique_id=1025237964]
+layout_mode = 2
+bbcode_enabled = true
+text = "[center][b]DEVELOPER:[/b]
+@pia-sudo
+S[b]﻿Game engine: [/b]Godot[/center][center][/center]
+[b]ASSETS:[/b]
+ itchio: [i]@utilizator2011 @mayvector 
+@Daniel-Jurys @Domi236 
+[right][b]MUSIC:[/b]
+[b] [/b]itchio: @Davidkbd
+[b][/b][/right]
+[center][b]¡GRACIAS![/b][/center][b]
+[/b]
+[/i]"
+fit_content = true
+scroll_active = false
+tab_size = 5
+
+[node name="btn_cerrar_creditss" type="Button" parent="Escena Menu/MarginContainer/menu_credits/MarginContainer/VBoxContainer" unique_id=487835801]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "VOLVER"
+
+[node name="entorno" parent="Escena Menu" unique_id=285033677 instance=ExtResource("2_vnyqk")]
+
+[node name="pelota" parent="Escena Menu/entorno" unique_id=515368916 instance=ExtResource("3_8xb1l")]
+transform = Transform3D(-0.30321565, -0.9273655, -0.2192108, -0.9434707, 0.25983763, 0.20578523, -0.13387883, 0.2692161, -0.95372885, -4.1091204, 0.4131441, -10.368706)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Escena Menu" unique_id=143119055]
+transform = Transform3D(0.9953185, -0.09650558, 0.005277514, 0.08055592, 0.8585146, 0.5064222, -0.053403396, -0.5036262, 0.8622695, -4.948387, 7.587345, 11.527504)
+light_energy = 2.028
+
+[node name="ground" type="StaticBody3D" parent="Escena Menu" unique_id=1031191423]
+transform = Transform3D(20, 0, 0, 0, 0.1, 0, 0, 0, 20, 0, 0, 0)
+
+[node name="cesped" parent="Escena Menu/ground" unique_id=1034399781 instance=ExtResource("3_j684p")]
+transform = Transform3D(0.12380582, 0, 0, 0, 0.9915913, 2.9802322e-08, 0, -3.637979e-12, 0.12448819, -0.009339288, -0.000106373336, -7.716636e-05)
+
+[node name="goal" type="Area3D" parent="Escena Menu" unique_id=1129274716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -10)
+
+[node name="porteria2" parent="Escena Menu/goal" unique_id=1028138090 instance=ExtResource("4_8xb1l")]
+transform = Transform3D(1.554946, 0, 0, 0, 1.5831604, 0, 0, 0, 0.99645114, 0, -0.7747458, 0.2595911)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Escena Menu" unique_id=1623509857]
+transform = Transform3D(2.0830126, -0.4099381, 0.8634083, 0, 1.0366703, 0.49220133, -0.6443166, -0.6022683, 1.2684926, 5.650936, 7.111063, 0.5315342)
+amount = 100
+randomness = 0.44
+trail_enabled = true
+trail_lifetime = 1.0
+process_material = SubResource("ParticleProcessMaterial_cv8lr")
+draw_pass_1 = SubResource("RibbonTrailMesh_bkell")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Escena Menu" unique_id=1736356997]
+libraries/ = SubResource("AnimationLibrary_akvqu")
+autoplay = &"camara_menu"
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=734203680]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1722234693]
+handle_input_locally = false
+size = Vector2i(640, 480)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=1341015911]
+transform = Transform3D(0.9088879, -0.17886968, 0.37673384, 0, 0.90335083, 0.42890245, -0.41704047, -0.38982424, 0.8210447, 5.650936, 7.111063, 0.5315342)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1494895267]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.9787308, 0.9867314)
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer" unique_id=519534663]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer2" unique_id=897423617]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="separator3" type="Control" parent="MarginContainer/HBoxContainer2/VBoxContainer" unique_id=1774632467]
+custom_minimum_size = Vector2(100, 60)
+layout_mode = 2
+
+[node name="top" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer" unique_id=311805551]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.83137256)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 4
+horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=199134258]
+stream = ExtResource("8_ebke7")
+volume_db = -5.0
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[connection signal="pressed" from="Escena Menu/MarginContainer/VBoxContainer/btn_start" to="." method="_on_btn_start_pressed"]
+[connection signal="pressed" from="Escena Menu/MarginContainer/VBoxContainer/btn_multi" to="." method="_on_btn_multi_pressed"]
+[connection signal="pressed" from="Escena Menu/MarginContainer/VBoxContainer/btn_options" to="." method="_on_btn_options_pressed"]
+[connection signal="pressed" from="Escena Menu/MarginContainer/VBoxContainer/btn_salir" to="." method="_on_btn_salir_pressed"]
+[connection signal="item_selected" from="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer/HBoxContainer/idioma_list" to="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer/HBoxContainer/idioma_list" method="_on_item_selected"]
+[connection signal="value_changed" from="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer/Audio" to="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer/Audio" method="_on_value_changed"]
+[connection signal="value_changed" from="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer/Audio2" to="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer/Audio2" method="_on_value_changed"]
+[connection signal="toggled" from="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer/FullScreen" to="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer/FullScreen" method="_on_toggled"]
+[connection signal="pressed" from="Escena Menu/MarginContainer/menu_options/MarginContainer/VBoxContainer/btn_cerrar_opciones" to="." method="_on_btn_cerrar_opciones_pressed"]
+[connection signal="pressed" from="Escena Menu/MarginContainer/multi_panel/VBoxContainer/Join game/JoinBtn" to="Escena Menu/MarginContainer/multi_panel" method="_on_join_btn_pressed"]
+[connection signal="pressed" from="Escena Menu/MarginContainer/multi_panel/VBoxContainer/container basico/CreateBtn" to="Escena Menu/MarginContainer/multi_panel" method="_on_create_btn_pressed"]
+[connection signal="pressed" from="Escena Menu/MarginContainer/multi_panel/VBoxContainer/container basico/JoinMenuBtn" to="Escena Menu/MarginContainer/multi_panel" method="_on_join_menu_btn_pressed"]
+[connection signal="pressed" from="Escena Menu/MarginContainer/multi_panel/VBoxContainer/atras_btn" to="." method="_on_atras_btn_pressed"]
+[connection signal="pressed" from="Escena Menu/MarginContainer/menu_credits/MarginContainer/VBoxContainer/btn_cerrar_creditss" to="." method="_on_btn_cerrar_creditss_pressed"]

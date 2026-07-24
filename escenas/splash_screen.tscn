@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://clvnfmwo64pgl"]
+
+[ext_resource type="FontFile" uid="uid://btap15lyrdie8" path="res://resources/fonts/FirstTimeWriting!.ttf" id="1_kwy1x"]
+[ext_resource type="Script" uid="uid://kpk5febbcg1j" path="res://escenas/splash_screen.gd" id="1_uw23r"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fn6ba"]
+
+[node name="SplashScreen" type="Control" unique_id=274147288]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uw23r")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=890589088]
+modulate = Color(0.34666994, 1.8499664, 1.7866261e-05, 1)
+material = SubResource("CanvasItemMaterial_fn6ba")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16470589, 0.16470589, 0.16470589, 0.46666667)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1116177981]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=1998039616]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8117647)
+theme_override_colors/font_outline_color = Color(0.9691369, 0.9691369, 0.9691368, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_kwy1x")
+theme_override_font_sizes/font_size = 100
+text = "pachanga"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=422896028]
+layout_mode = 2
+theme_override_constants/margin_left = 49
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 49
+theme_override_constants/margin_bottom = 12
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/MarginContainer" unique_id=1873066607]
+layout_mode = 2
+bbcode_enabled = true
+text = "[left][font_size=24][/font_size]
+[font_size=16][i][pa-chan-ga] spanish noun [/i] [/font_size]
+[b]1.[/b] A lively, noisy, and fun party or gathering.
+[b]2.[/b] [i](Sports)[/i] A casual, friendly, and informal soccer match.
+
+
+"
+fit_content = true

@@ -1,0 +1,16 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+*.import
+export_presets.cfg
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de editores
+*.swp
+*~
+.vscode/
+.idea/

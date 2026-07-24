@@ -1,0 +1,531 @@
+[gd_scene format=3 uid="uid://de25fw2pjafn5"]
+
+[ext_resource type="Script" uid="uid://clfgu3k6tgcc2" path="res://escenas/prototipos/prototipo_futbol.gd" id="1_1fj06"]
+[ext_resource type="PackedScene" uid="uid://xts2wrxgheyc" path="res://escenas/prototipos/entorno.tscn" id="2_y7ifh"]
+[ext_resource type="PackedScene" uid="uid://dagpuekfq4qis" path="res://resources/models/pelota.fbx" id="3_qg82u"]
+[ext_resource type="PackedScene" uid="uid://drgx03wbsd318" path="res://resources/models/cesped.fbx" id="4_svvv0"]
+[ext_resource type="PackedScene" uid="uid://dkxyifhp57q0t" path="res://escenas/prototipos/porteria.tscn" id="5_m8jk8"]
+[ext_resource type="AudioStream" uid="uid://b1gv6do5cu4d2" path="res://resources/sonidos/ball.mp3" id="6_m8jk8"]
+[ext_resource type="Shader" uid="uid://cy0vd7ueo7w8l" path="res://shaders/buckshot.gdshader" id="7_qg82u"]
+[ext_resource type="Shader" uid="uid://ccio6ex83s76w" path="res://escenas/prototipos/prototipo_futbol.gdshader" id="8_svvv0"]
+[ext_resource type="FontFile" uid="uid://btap15lyrdie8" path="res://resources/fonts/FirstTimeWriting!.ttf" id="9_6lmkd"]
+[ext_resource type="AudioStream" uid="uid://dk5sc5sv3gyt6" path="res://resources/sonidos/goal.mp3" id="10_4dkso"]
+[ext_resource type="AudioStream" uid="uid://wc8y8800oyix" path="res://resources/sonidos/pitido.mp3" id="11_6lmkd"]
+[ext_resource type="AudioStream" uid="uid://dmh40t1o6pjqw" path="res://resources/sonidos/DavidKBD - 03 - Coastal Groove Party - Skank the Summer.ogg" id="12_6lmkd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m8jk8"]
+shader = ExtResource("7_qg82u")
+shader_parameter/exposure = 1.0
+shader_parameter/contrast = 1.25
+shader_parameter/saturation = 0.9
+shader_parameter/enable_pixelate = true
+shader_parameter/pixel_factor = 2.0
+shader_parameter/enable_posterize = true
+shader_parameter/color_levels = 12.0
+shader_parameter/dither_strength = 0.75
+shader_parameter/chrom_aberration = 4.0
+shader_parameter/vignette_strength = 1.0
+shader_parameter/grain_strength = 0.2
+shader_parameter/tint_color = Vector3(0.95, 1.03, 0.6)
+shader_parameter/tint_strength = 0.15
+shader_parameter/viewport_size_override = Vector2(0, 0)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4dkso"]
+lifetime_randomness = 0.08
+emission_shape_scale = Vector3(10, 0.5, 10)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 5.0
+initial_velocity_min = 10.0
+initial_velocity_max = 25.5
+color = Color(0.94509804, 0.96862745, 0.94509804, 0.5058824)
+
+[sub_resource type="Curve" id="Curve_1sq5m"]
+_limits = [0.0, 0.1, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.37662342, 0.012711868), 0.0, 0.0, 0, 0, Vector2(0.5876624, 0.024576277), 0.0, 0.0, 0, 0, Vector2(0.6071429, 0.1), -0.14682202, -0.14682202, 0, 0, Vector2(0.724026, 0.0135593265), 0.0, 0.0, 0, 0, Vector2(1, 0.0059322044), -0.17107718, 0.0, 0, 0]
+point_count = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vf6nj"]
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+use_particle_trails = true
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_d0key"]
+material = SubResource("StandardMaterial3D_vf6nj")
+curve = SubResource("Curve_1sq5m")
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_beuox"]
+friction = 0.2
+bounce = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_m736q"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_m8jk8"]
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 8.0
+initial_velocity_max = 8.0
+color = Color(0.70980394, 0.99607843, 0.7372549, 0.8509804)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6lmkd"]
+vertex_color_use_as_albedo = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_qp5hq"]
+material = SubResource("StandardMaterial3D_6lmkd")
+size = Vector2(0.1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iw7yt"]
+size = Vector3(27.029358, 1, 27.053589)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_makqp"]
+size = Vector3(0.92226315, 0.89064026, 5.1441917)
+
+[sub_resource type="CurveTexture" id="CurveTexture_qp5hq"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6lmkd"]
+spread = 180.0
+initial_velocity_min = 4.0
+initial_velocity_max = 7.0
+color = Color(1, 1, 0, 1)
+emission_curve = SubResource("CurveTexture_qp5hq")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_svvv0"]
+shader = ExtResource("8_svvv0")
+shader_parameter/exposure = 1.05
+shader_parameter/brightness = 0.07000002707499997
+shader_parameter/contrast = 1.00000002375
+shader_parameter/saturation = 0.9
+shader_parameter/enable_pixelate = false
+shader_parameter/pixel_factor = 2.870000112575
+shader_parameter/enable_posterize = false
+shader_parameter/color_levels = 12.0
+shader_parameter/dither_strength = 0.75
+shader_parameter/chrom_aberration = 0.99200004712
+shader_parameter/vignette_strength = 0.0
+shader_parameter/grain_strength = 1.0
+shader_parameter/tint_color = Vector3(1, 1, 0)
+shader_parameter/tint_strength = 0.0
+shader_parameter/viewport_size_override = Vector2(0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e8uyd"]
+size = Vector3(31.636566, 32.35742, 1)
+
+[node name="Node3D" type="Node3D" unique_id=457703351]
+script = ExtResource("1_1fj06")
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1072031288]
+transform = Transform3D(0.9953185, -0.096505575, 0.005277521, 0.09088332, 0.953117, 0.2886316, -0.032884654, -0.28680068, 0.9574257, -19.732353, 23.663929, 28.095333)
+light_color = Color(0.9789204, 0.9943593, 0.84807944, 1)
+light_energy = 3.0
+light_indirect_energy = 2.0
+light_volumetric_fog_energy = 3.0
+light_angular_distance = 17.65
+light_specular = 4.608
+light_bake_mode = 1
+
+[node name="shader2" type="CanvasLayer" parent="." unique_id=724044445]
+
+[node name="ColorRect" type="ColorRect" parent="shader2" unique_id=1432447643]
+material = SubResource("ShaderMaterial_m8jk8")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1558554658]
+transform = Transform3D(2.4359024, 0, 0, 0, 1.0027683, 3.7252903e-09, 0, -4.656613e-10, 1.4202788, 2.5747194, 16.514208, -10.242356)
+visible = false
+amount = 50
+randomness = 0.44
+trail_enabled = true
+trail_lifetime = 1.0
+process_material = SubResource("ParticleProcessMaterial_4dkso")
+draw_pass_1 = SubResource("RibbonTrailMesh_d0key")
+
+[node name="entorno" parent="." unique_id=285033677 instance=ExtResource("2_y7ifh")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=756211279]
+transform = Transform3D(1, 0, 0, 0, 0.9897988, 0.14247243, 0, -0.14247243, 0.9897988, 0, 1.5536547, 6.7642727)
+
+[node name="AimLine" type="MeshInstance3D" parent="." unique_id=2146285691]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 1.8626451e-08, 0, -1.8626451e-08, 1.0000001, 0, -9.417561e-09, -1.4304806e-06)
+
+[node name="ball" type="RigidBody3D" parent="." unique_id=2041672891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 5)
+physics_material_override = SubResource("PhysicsMaterial_beuox")
+
+[node name="pelota" parent="ball" unique_id=515368916 instance=ExtResource("3_qg82u")]
+transform = Transform3D(-0.08679648, -0.81353956, 0.57499534, -0.981257, 0.169494, 0.09168888, -0.17205088, -0.55625993, -0.8130027, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ball" unique_id=612830553]
+transform = Transform3D(0.72695506, 0.004520689, 0.6866702, -0.004520689, 0.9999883, -0.0017975126, -0.6866702, -0.0017975126, 0.7269669, 0, 0, 0)
+shape = SubResource("SphereShape3D_m736q")
+
+[node name="KickSound" type="AudioStreamPlayer3D" parent="ball" unique_id=1223519312]
+stream = ExtResource("6_m8jk8")
+
+[node name="KickDust" type="GPUParticles3D" parent="ball" unique_id=1778684590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2341001, 0.18933105)
+emitting = false
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_m8jk8")
+draw_pass_1 = SubResource("QuadMesh_qp5hq")
+
+[node name="ground" type="StaticBody3D" parent="." unique_id=547006980]
+transform = Transform3D(20, 0, 0, 0, 0.1, 0, 0, 0, 20, 0, 0, 0)
+
+[node name="cesped" parent="ground" unique_id=1034399781 instance=ExtResource("4_svvv0")]
+transform = Transform3D(0.12380582, 0, 0, 0, 0.9915913, 2.9802322e-08, 0, -3.637979e-12, 0.12448819, -0.009339288, -0.000106373336, -7.716636e-05)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ground" unique_id=451684786]
+transform = Transform3D(0.12380582, 0, 0, 0, 0.9915912, 2.9802322e-08, 0, -3.637979e-12, 0.12448819, -0.013118157, 3.3493074e-05, -3.43182e-05)
+shape = SubResource("BoxShape3D_iw7yt")
+
+[node name="goal" type="Area3D" parent="." unique_id=321328050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59771705, -10)
+
+[node name="porteria2" parent="goal" unique_id=1028138090 instance=ExtResource("5_m8jk8")]
+transform = Transform3D(2.385885, 0, 0, 0, 2.428736, 0, 0, 0, 1, 0.090255976, 0.045030594, 0.2595911)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="goal" unique_id=1996728083]
+transform = Transform3D(14.661984, 0, 0, 0, 7.5832906, 8.894131e-08, 0, -1.4480955e-06, 0.4981277, -0.614975, 3.3843014, -0.19029427)
+shape = SubResource("BoxShape3D_makqp")
+debug_color = Color(0.93333334, 0, 0.6431373, 1)
+
+[node name="GoalCelebration" type="GPUParticles3D" parent="goal" unique_id=1618431147]
+transform = Transform3D(1.9760021, 0, 0, 0, 2.4267764, 0, 0, 0, 1, -0.53411865, 2.4562685, 0)
+emitting = false
+amount = 50
+speed_scale = 3.0
+process_material = SubResource("ParticleProcessMaterial_6lmkd")
+draw_pass_1 = SubResource("QuadMesh_qp5hq")
+
+[node name="shader" type="CanvasLayer" parent="." unique_id=594766429]
+
+[node name="ColorRect" type="ColorRect" parent="shader" unique_id=764697812]
+material = SubResource("ShaderMaterial_svvv0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=642257201]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1235312668]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="message_label" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=1910915081]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 9
+theme_override_fonts/font = ExtResource("9_6lmkd")
+theme_override_font_sizes/font_size = 40
+text = "¡TIEMPO AGOTADO!"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=2856327]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="score players" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=998586573]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/score players" unique_id=1448755443]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 20
+
+[node name="score_label" type="Label" parent="CanvasLayer/MarginContainer/score players/HBoxContainer" unique_id=1889970955]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("9_6lmkd")
+theme_override_font_sizes/font_size = 30
+text = "Score: 0"
+
+[node name="separador" type="Control" parent="CanvasLayer/MarginContainer/score players/HBoxContainer" unique_id=3905047]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/score players/HBoxContainer" unique_id=868693945]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="card_yellow" type="ColorRect" parent="CanvasLayer/MarginContainer/score players/HBoxContainer/HBoxContainer" unique_id=338196618]
+visible = false
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+color = Color(1, 0.9, 0, 1)
+
+[node name="card_red" type="ColorRect" parent="CanvasLayer/MarginContainer/score players/HBoxContainer/HBoxContainer" unique_id=1742018943]
+visible = false
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+color = Color(0.9, 0.1, 0.1, 1)
+
+[node name="multiplayer" type="Label" parent="CanvasLayer/MarginContainer/score players" unique_id=134271183]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 1
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("9_6lmkd")
+theme_override_font_sizes/font_size = 11
+text = "PLAYERS LEFT"
+
+[node name="HoldInstructionLabel" type="Label" parent="CanvasLayer/MarginContainer" unique_id=863361334]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 65
+text = "HOLD"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1344254096]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=466681307]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1622092932]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 7
+theme_override_fonts/font = ExtResource("9_6lmkd")
+theme_override_font_sizes/font_size = 14
+text = "TIME"
+
+[node name="timer_seconds_label" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=687186454]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 9
+theme_override_fonts/font = ExtResource("9_6lmkd")
+theme_override_font_sizes/font_size = 17
+
+[node name="timer_bar" type="ProgressBar" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=215676130]
+modulate = Color(1, 0, 0.10980392, 1)
+custom_minimum_size = Vector2(100, 20)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("9_6lmkd")
+show_percentage = false
+
+[node name="power_bar" type="ProgressBar" parent="CanvasLayer" unique_id=758767028]
+custom_minimum_size = Vector2(100, 0)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -158.0
+offset_top = -33.0
+offset_right = 158.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 6
+size_flags_vertical = 2
+show_percentage = false
+
+[node name="game over panel" type="PanelContainer" parent="CanvasLayer" unique_id=2141904120]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.0
+offset_top = -157.0
+offset_right = 150.0
+offset_bottom = 133.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/game over panel" unique_id=2013522488]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="label_out" type="Label" parent="CanvasLayer/game over panel/VBoxContainer" unique_id=738740664]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 7
+theme_override_fonts/font = ExtResource("9_6lmkd")
+theme_override_font_sizes/font_size = 30
+text = "¡EXPULSADO!"
+horizontal_alignment = 1
+
+[node name="final_score_lbl" type="Label" parent="CanvasLayer/game over panel/VBoxContainer" unique_id=1540796459]
+layout_mode = 2
+text = "Goles: 0"
+horizontal_alignment = 1
+
+[node name="NameInputPanel" type="VBoxContainer" parent="CanvasLayer/game over panel/VBoxContainer" unique_id=1789398716]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="name_label" type="Label" parent="CanvasLayer/game over panel/VBoxContainer/NameInputPanel" unique_id=2042208901]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "GUARDAR PUNTUACION:"
+
+[node name="separador" type="Control" parent="CanvasLayer/game over panel/VBoxContainer/NameInputPanel" unique_id=509003368]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="CanvasLayer/game over panel/VBoxContainer/NameInputPanel" unique_id=398766427]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/game over panel/VBoxContainer/NameInputPanel/Panel" unique_id=1384060361]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -138.5
+offset_top = -20.0
+offset_right = 138.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="name_line_edit" type="LineEdit" parent="CanvasLayer/game over panel/VBoxContainer/NameInputPanel/Panel/HBoxContainer" unique_id=1208350677]
+layout_mode = 2
+
+[node name="save_name_btn" type="Button" parent="CanvasLayer/game over panel/VBoxContainer/NameInputPanel/Panel/HBoxContainer" unique_id=1402004249]
+layout_mode = 2
+text = "GUARDAR"
+
+[node name="high_score_lbl" type="Label" parent="CanvasLayer/game over panel/VBoxContainer" unique_id=637218790]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84313726, 0, 1)
+text = "Mejor: 1"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/game over panel/VBoxContainer" unique_id=757224057]
+layout_mode = 2
+alignment = 2
+
+[node name="back_menu" type="Button" parent="CanvasLayer/game over panel/VBoxContainer/VBoxContainer" unique_id=334088549]
+layout_mode = 2
+text = "Return to menu"
+
+[node name="restart_btn" type="Button" parent="CanvasLayer/game over panel/VBoxContainer/VBoxContainer" unique_id=859754241]
+layout_mode = 2
+text = "Jugar de nuevo"
+
+[node name="GoalSound" type="AudioStreamPlayer" parent="." unique_id=1262310173]
+stream = ExtResource("10_4dkso")
+bus = &"Sfx"
+
+[node name="MissZone" type="Area3D" parent="." unique_id=579572304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.784058)
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="MissZone" unique_id=102821119]
+transform = Transform3D(1, 0, 0, 0, 0.026403058, 0.9996515, 0, -0.9996515, 0.026403058, -1.3847809, 23.239586, 18.221897)
+shape = SubResource("BoxShape3D_e8uyd")
+debug_color = Color(0.97759277, 0, 0.39916882, 1)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="MissZone" unique_id=1467360140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.626152, 10.299622, 32.106182)
+shape = SubResource("BoxShape3D_e8uyd")
+debug_color = Color(0.97759277, 0, 0.39916882, 1)
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="MissZone" unique_id=1728818220]
+transform = Transform3D(-0.017395854, 0, 0.99984866, 0, 1, 0, -0.99984866, 0, -0.017395854, -10.39608, 11.462509, 20.03093)
+shape = SubResource("BoxShape3D_e8uyd")
+debug_color = Color(0.97759277, 0, 0.39916882, 1)
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="MissZone" unique_id=1207548207]
+transform = Transform3D(0.014814524, 0, -0.99990696, 0, 1, 0, 0.99990696, 0, 0.014814524, 9.0519085, 10.027405, 19.102703)
+shape = SubResource("BoxShape3D_e8uyd")
+debug_color = Color(0.97759277, 0, 0.39916882, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MissZone" unique_id=267160229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7678833, 12.154297, 4.0227966)
+shape = SubResource("BoxShape3D_e8uyd")
+debug_color = Color(0.97759277, 0, 0.39916882, 1)
+
+[node name="MissSound" type="AudioStreamPlayer" parent="MissZone" unique_id=1097828857]
+stream = ExtResource("11_6lmkd")
+volume_db = 12.649
+bus = &"Sfx"
+
+[node name="MusicaFondo" type="AudioStreamPlayer" parent="." unique_id=1209234147]
+stream = ExtResource("12_6lmkd")
+volume_db = -5.0
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[connection signal="pressed" from="CanvasLayer/game over panel/VBoxContainer/VBoxContainer/back_menu" to="." method="_on_back_menu_pressed"]
+[connection signal="pressed" from="CanvasLayer/game over panel/VBoxContainer/VBoxContainer/restart_btn" to="." method="_on_restart_btn_pressed"]
